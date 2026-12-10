@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local configuration and secrets
+.env
+*.pem
+*.key
+
+# Local runtime data
+*.db
+uploads/
+.ipynb_checkpoints/

@@ -37,7 +37,7 @@ from utils import init_db, log_prediction, DB_PATH, get_metrics_data, get_all_lo
 # Configuration & Globals
 # ===============================================================
 app = Flask(__name__, template_folder='templates', static_folder='static')
-app.config['SECRET_KEY'] = os.environ.get('FLASK_SECRET', 'iot-sec-key-123')
+app.config['SECRET_KEY'] = os.environ.get('FLASK_SECRET', 'development-only-change-me')
 
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading')
 init_db()
@@ -56,14 +56,10 @@ IOT_CONFIG = {
 # ===============================================================
 # EMAIL CONFIGURATION (CRITICAL SECTION)
 # ===============================================================
-SMTP_SERVER = 'smtp.gmail.com'
-SMTP_PORT = 587
-
-# ✅ UPDATED: Your email is set below.
-SMTP_USER = 'SMTP_USER_PLACEHOLDER' 
-
-# ⚠️ TODO: Replace the text below with your 16-char Google App Password
-SMTP_PASS = 'SMTP_PASS_PLACEHOLDER'
+SMTP_SERVER = os.environ.get('SMTP_SERVER', 'smtp.gmail.com')
+SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
+SMTP_USER = os.environ.get('SMTP_USER', '')
+SMTP_PASS = os.environ.get('SMTP_PASS', '')
 
 # Rate limit emails to avoid spamming (1 email per minute)
 last_email_time = 0
